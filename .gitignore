@@ -1,0 +1,11 @@
+*.py[cod]
+__pycache__/
+.venv/
+.env*
+*.local.*
+*.json
+*.log
+*.jpg
+*.png
+*.mp4
+.DS_Store
