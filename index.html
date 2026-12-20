@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d131b">
+<title>ShopSight • Cell monitor</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+    <path d="M3 14V4h10m14 0h10v10m0 12v10H27m-14 0H3V26" stroke="#95a4b8" stroke-width="3" fill="none"/>
+    <rect x="13" y="9" width="14" height="6" rx="2" fill="#fc7880"/>
+    <rect x="13" y="17" width="14" height="6" rx="2" fill="#ffb340"/>
+    <rect x="13" y="25" width="14" height="6" rx="2" fill="#4be0a4"/>
+  </svg>
+  <h1>ShopSight</h1>
+  <button id="sound" aria-pressed="false" hidden>Chime off</button>
+  <button id="settings" hidden>Setup</button>
+</header>
+<div id="error" role="alert">Connecting to the Pi…</div>
+<section id="dash" hidden>
+  <div class="strip"><strong id="mode"></strong><span id="feeds"></span></div>
+  <div id="summary"></div>
+  <section id="list" aria-label="Machines"></section>
+  <footer>Timers are estimates. Check the machine before acting.</footer>
+</section>
+<dialog id="editor">
+  <div class="line"><h2>Map stack lights</h2><button id="close">Close</button></div>
+  <div class="grid">
+    <label>Station<select id="station"></select></label>
+    <label>Source<select id="camera"><option value="0">Camera A</option><option value="1">Camera B</option></select></label>
+    <label>Display name<input id="name" maxlength="24"></label>
+    <label>Cycle (mm:ss)<input id="duration" placeholder="Auto after 3 cycles"></label>
+  </div>
+  <p>Tap opposite corners around just the three lenses. Leave out the post. Use Zoom for distant lights.</p>
+  <div id="viewport"><canvas id="map" width="1536" height="864"></canvas></div>
+  <div class="line"><button id="refresh">New snapshot</button><button id="zoom">Zoom 3×</button><button id="reset">Redraw</button></div>
+  <p id="hint" role="status"></p>
+  <button id="save" disabled>Save station</button>
+</dialog>
+</main>
+</body>
+</html>
