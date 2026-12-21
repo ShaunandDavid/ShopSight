@@ -1,5 +1,7 @@
 # ShopSight
 
+Try the [one-camera distance test](WALK.md) before deciding where to mount cameras.
+
 For **phone hotspot, Vercel, pairing and startup** follow the [home rehearsal and shift checklist](FIELD.md). The local-only workflow below remains available.
 
 A local stack-light dashboard for five machines and two fixed Wi-Fi cameras. Open it in a phone browser. Each station shows its observed light pattern and an estimated time remaining. A timer reaching zero never marks a job complete.

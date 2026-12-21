@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d131b">
+<title>ShopSight • Walk test</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+main{max-width:660px}header{padding:6px 0 16px}h1{font-size:22px}h2{font-size:18px}
+#tag,small{color:#83dbff;font-size:12px;letter-spacing:.04em}
+.panel{background:#151e29;border:1px solid #303e50;border-radius:15px;margin-bottom:12px;padding:15px}
+#lamp{width:46px;height:84px;background:#0c131e;object-fit:contain;image-rendering:pixelated;border-radius:6px}
+#state{font-size:22px;margin:3px 0 6px;line-height:1.1}
+#read{margin:0 0 12px;display:flex;gap:16px;align-items:center}
+#read p{margin:3px 0;font-size:13px}
+#read.running #state{color:#53e6ad}#read.done #state{color:#ffb854}
+#read.warning #state,#read.red #state{color:#ff9393}
+#msg{color:#ffce83;margin:8px 0}button{min-height:44px}
+.primary{background:#5ce4b9;color:#08251d;border-color:#5ce4b9;font-size:16px;width:100%}
+.primary:hover{background:#81edcc}
+#photo{width:100%;height:auto;touch-action:manipulation;background:black;display:block}
+#pick{padding:10px}#pick .line,.fields{margin:12px 0}
+.fields{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+progress{width:100%;accent-color:#53e6ad}
+p{line-height:1.45}.verdict{font-size:17px;font-weight:700;color:#ffbd76}
+.pass{color:#53e6ad}.row{border-top:1px solid #34404c;margin-top:12px;padding-top:12px}
+.row p{margin:5px 0}#log .line{flex-wrap:wrap}a{color:#8ed9ff}
+#sim{border:1px dashed #edbc65}#sim select{margin:6px 0}
+</style>
+<script src="/walk.js" defer></script>
+</head><body>
+<main>
+<header><h1>ShopSight <small> / WALK TEST</small></h1><b id="tag">LOCAL</b></header>
+<div id="msg" role="alert"></div>
+<div class="panel" id="sim" hidden><label>Simulated lamp<select id="demoColor"></select></label>
+<small>Practice only · No camera connected</small></div>
+<section class="panel" id="meter">
+<div id="read"><img id="lamp" alt="Selected light" hidden><div>
+<small id="signal">CONNECTING</small><h2 id="state">Waiting for camera</h2>
+<p id="raw"></p><p id="size"></p></div></div>
+<button class="primary" id="aim" disabled>Aim at light</button>
+</section>
+<section class="panel" id="pick" hidden>
+<div class="line"><h2>Frame the light</h2><button id="back">Cancel</button></div>
+<p id="hint"></p>
+<canvas id="photo" width="960" height="540"></canvas>
+<div class="line"><button id="again">Start over</button><button id="finer">Zoom closer</button><button id="undo">Undo</button></div>
+<button id="wide" style="margin-bottom:8px" disabled>Draw on full picture</button>
+<button class="primary" id="apply" disabled>Use this box</button>
+</section>
+<section class="panel" id="controls" hidden>
+<h2>Check this distance</h2>
+<div class="fields"><label>Distance (ft)<input type="number" inputmode="decimal" min="0.1" max="999" step="0.5" id="ft" value="10"></label>
+<label>Actual light<select id="expected"></select></label></div>
+<button class="primary" id="run">Test for 20 seconds</button>
+<div id="testing" hidden><progress id="bar" max="20" value="0"></progress>
+<p id="live"></p><button id="cancel">Cancel run</button></div>
+<p>Keep the camera still. Cancel if the light changes. After moving, tap Re-aim and select the light again.</p>
+</section>
+<section class="panel" id="log" hidden>
+<div class="line"><h2>Results</h2><button id="csv">Save CSV</button></div>
+<p id="coverage"></p><div id="rows"></div>
+<p>Pass requires 30+ readings, 95% or more matching, no wrong confirmed state and no gap of 2 seconds or longer. Test each color separately.</p>
+</section>
+<footer><a href="/target" target="_blank" rel="noopener">Open practice light</a> · Session only · Save before stopping<br>Verify actual light changes. A frozen picture can appear steady.</footer>
+</main>
+</body></html>

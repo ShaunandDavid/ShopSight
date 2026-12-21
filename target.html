@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopSight • Practice light</title>
+<link href="/style.css" rel="stylesheet">
+<style>
+body{background:#080b10;display:grid;place-content:center;grid-template-columns:auto minmax(180px,340px);align-items:center;gap:8vw;min-height:100vh;padding:10px}
+#lamp{width:120px;height:420px;display:grid;grid-template-rows:repeat(3,1fr)}
+#lamp div{background:#272d35;outline:2px solid #080b10}
+.red #r,.warning #r{background:#ff1738}
+.done #a{background:#ff9a06}
+.running #g,.warning #g{background:#12f484}
+h1{margin-bottom:18px}button{margin:2px}label{display:block;margin:8px 0}
+output{display:block;margin:12px 0;color:#8ed9ff}
+</style><script defer src="/target.js"></script></head><body>
+<div id="lamp" class="running"><div id="r"></div><div id="a"></div><div id="g"></div></div>
+<section><h1>ShopSight practice light</h1>
+<button data-color="running">Green</button><button data-color="done">Orange</button>
+<button data-color="red">Red</button><button data-color="warning">Green + red</button>
+<button data-color="unknown">Dark</button><button id="auto">Auto cycle</button>
+<output id="state">Green · steady</output>
+<label>Width<input type="range" min="12" max="300" value="120" id="width"></label>
+<label>Height<input type="range" min="36" max="1200" value="420" id="height"></label>
+<p>Use a ruler to match the lit section of the actual tower. Exclude the stem. Auto changes every 40 seconds. Start a test only when 25+ seconds remain.</p>
+<p>A screen is a practice target. Confirm distance with the actual tower before relying on it.</p>
+</section></body></html>
