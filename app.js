@@ -6,12 +6,28 @@ const labels = {
   setup: 'Needs setup'
 };
 const time = n => String(Math.floor(n / 60)).padStart(2,'0') + ':' + String(n % 60).padStart(2,'0');
-const key = location.hash.slice(1) || sessionStorage.getItem('key') || '';
+const cloud = document.documentElement?.dataset?.cloud==='yes';
+let key = location.hash.slice(1) || sessionStorage.getItem('key') || '';
 if (location.hash) {
   sessionStorage.setItem('key', key);
   history.replaceState(null,'',location.pathname);
 }
-let data, audio, lastGood = 0;
+let data, audio, lastGood = 0, latest, received, timer;
+function login(msg='') {
+  disconnected(msg);
+  $('login').hidden=false;
+  $('access').value='';
+}
+$('enter').onclick=()=>{
+  const value=$('access').value.trim();
+  if(!/^[a-f0-9]{40}$/.test(value)) return login('Check the 40-character viewer code.');
+  key=value;
+  sessionStorage.setItem('key',key);
+  $('login').hidden=true;
+  $('error').textContent='Connecting…';
+  poll();
+};
+$('access').onkeydown=e=>{if(e.key==='Enter') $('enter').click();};
 const previous = new Map();
 async function request(path, body) {
   const r = await fetch(path, {
@@ -77,7 +93,7 @@ function render() {
   $('dash').hidden=$('sound').hidden=false;
   $('settings').hidden=!data.admin;
   $('error').hidden=true;
-  $('mode').textContent=data.demo ? 'Demo · simulated' : 'Local monitor';
+  $('mode').textContent=data.demo ? 'Demo · simulated' : cloud ? 'Remote monitor' : 'Local monitor';
   $('feeds').textContent=data.cameras.filter(Boolean).length+'/2 cameras online';
   const counts=[0,0,0,0];
   for (const row of data.machines) {
@@ -98,19 +114,53 @@ function disconnected(message) {
   $('error').textContent=message;
   previous.clear();
 }
-async function poll() {
-  try {
-    data=await (await request('/status')).json();
-    lastGood=Date.now();
-    render();
-  } catch(e) {
-    disconnected(e.message.startsWith('Open the') ? e.message : 'Pi disconnected. Retrying…');
+function advance(){
+  if(!latest) return;
+  const ms=Date.now()-received+latest.ageMs;
+  if(ms<0 || ms>=20000) {
+    latest=null;
+    return disconnected('Pi offline · Waiting for a fresh update…');
   }
-  setTimeout(poll,500);
+  const offset=Math.floor(ms/1000);
+  data={...latest,machines:latest.machines.map(m=>({...m,
+    elapsed:m.elapsed===null?null:m.elapsed+offset,age:m.age===null?null:m.age+offset}))};
+  $('freshness').hidden=false;
+  $('freshness').textContent='Last Pi update · '+offset+'s ago';
+  render();
 }
-setInterval(()=>{if (lastGood && Date.now()-lastGood>3500) disconnected('Pi disconnected. Retrying…');},500);
+async function poll() {
+  if(cloud && !key) return login();
+  try {
+    const started=Date.now();
+    const report=await (await request(cloud?'/api/status':'/status')).json();
+    lastGood=Date.now();
+    if(cloud){
+      latest=report.offline?null:report;
+      received=started;
+      if(latest) advance();
+      else disconnected('Pi offline · Waiting for a fresh update…');
+    } else { data=report; render(); }
+  } catch(e) {
+    latest=null;
+    if(cloud && e.message.startsWith('Open the')) {
+      key='';
+      sessionStorage.removeItem('key');
+      return login('Viewer code not recognized.');
+    }
+    disconnected(cloud ? 'Cloud unavailable. Check pairing or connectivity. Retrying…' :
+      e.message.startsWith('Open the') ? e.message : 'Pi disconnected. Retrying…');
+  }
+  timer=setTimeout(poll,cloud?4000:500);
+}
+setInterval(()=>{
+  if(cloud) advance();
+  else if (lastGood && Date.now()-lastGood>3500) disconnected('Pi disconnected. Retrying…');
+},500);
 document.addEventListener('visibilitychange',()=>{
-  if (document.hidden) disconnected('Checking connection…');
+  if(document.hidden && $('login').hidden) {
+    latest=null;
+    disconnected('Checking connection…');
+  }
 });
 poll();
 

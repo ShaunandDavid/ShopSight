@@ -21,10 +21,17 @@
   <button id="sound" aria-pressed="false" hidden>Chime off</button>
   <button id="settings" hidden>Setup</button>
 </header>
+<section id="login" hidden>
+  <span class="eyebrow">PRIVATE DASHBOARD</span>
+  <h2>View your cell</h2>
+  <p>Scan the viewer QR code from your Pi or enter the viewer code below.</p>
+  <label>Viewer code<input type="password" id="access" autocomplete="off" maxlength="40" spellcheck="false"></label>
+  <button id="enter">Open dashboard</button>
+</section>
 <div id="error" role="alert">Connecting to the Pi…</div>
 <section id="dash" hidden>
   <div class="strip"><strong id="mode"></strong><span id="feeds"></span></div>
-  <div id="summary"></div>
+  <div id="freshness" hidden></div><div id="summary"></div>
   <section id="list" aria-label="Machines"></section>
   <footer>Timers are estimates. Check the machine before acting.</footer>
 </section>

@@ -216,7 +216,19 @@ def main():
     parser.add_argument('--bind', default='127.0.0.1', type=ipaddress.IPv4Address)
     parser.add_argument('--port', type=int, default=8080)
     parser.add_argument('--qr', choices=['viewer', 'admin'], help='show a terminal QR with links')
+    parser.add_argument('--cloud', action='store_true', help='Publish minimal status to the paired relay')
+    parser.add_argument('--wifi', action='store_true', help='Use only the selected WLAN profile')
     a = parser.parse_args()
+    if a.wifi:
+        import network
+        try:
+            a.bind = network.selected()
+        except (OSError, ValueError, IndexError, subprocess.SubprocessError):
+            parser.error('Selected Wi-Fi unavailable. Waiting for its address.')
+    if a.cloud:
+        import remote
+        if not remote.pair.DEVICE.exists():
+            parser.error('Run python3 pair.py first.')
     if a.command == 'setup':
         return configure()
     demo = a.command == 'demo'
@@ -240,6 +252,10 @@ def main():
     service = ThreadingHTTPServer((str(a.bind), a.port), Handler)
     service.monitor = Monitor(config, demo)
     service.monitor.start()
+    if a.wifi:
+        threading.Thread(target=network.check, args=(a.bind,), daemon=True).start()
+    if a.cloud:
+        remote.start(service.monitor)
     print(f"ShopSight {'demo' if demo else 'live'} at http://{a.bind}:{a.port}", flush=True)
     try:
         service.serve_forever()

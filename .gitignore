@@ -9,3 +9,8 @@ __pycache__/
 *.png
 *.mp4
 .DS_Store
+!package.json
+!vercel.json
+node_modules/
+public/
+.vercel/

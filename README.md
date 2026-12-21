@@ -1,5 +1,7 @@
 # ShopSight
 
+For **phone hotspot, Vercel, pairing and startup** follow the [home rehearsal and shift checklist](FIELD.md). The local-only workflow below remains available.
+
 A local stack-light dashboard for five machines and two fixed Wi-Fi cameras. Open it in a phone browser. Each station shows its observed light pattern and an estimated time remaining. A timer reaching zero never marks a job complete.
 
 **Prototype for an approved trial.** Use the machine controls and normal shop procedures for safety, alarms and access. ShopSight cannot tell whether motion has stopped, whether a part is good or whether a door is safe to open.

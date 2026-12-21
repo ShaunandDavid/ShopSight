@@ -1,0 +1,5 @@
+{
+  "name":"shopsight-monitor","private":true,"type":"module",
+  "scripts":{"build":"node build.mjs","test":"node --test test-cloud.mjs"},
+  "dependencies":{"@vercel/functions":"4.0.5"}
+}
